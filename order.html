@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Haze&Velvet.</title>
+    
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="robots" content="noindex, nofollow">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="order.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-black text-white">
+
+    <header class="border-b border-gray-800">
+        <div class="container mx-auto px-6 py-8">
+            <nav class="flex justify-center items-center">
+                <div class="logo text-white text-2xl sm:text-3xl font-bold tracking-widest z-50">
+                    <a href="index.html">Haze&Velvet.</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main id="checkout-container" class="container mx-auto px-6 py-16 lg:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
+
+            <section id="order-summary-sticky" class="order-first lg:order-last">
+                <h2 class="logo text-2xl font-bold mb-6">Your Order</h2>
+                <div class="bg-gray-900 rounded-lg p-6 border border-gray-800">
+                    
+                    <div class="flex items-center space-x-6">
+                        <div class="relative w-24 h-24">
+                            <img src="assets/img/haze-velvet-bottle.png" alt="Haze&Velvet bottle" class="w-full h-full object-contain rounded-md" onerror="this.src='assets/img/image-error.png'; this.onerror=null;">
+                            <span class="absolute -top-2 -right-2 bg-white text-black text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center">1</span>
+                        </div>
+                        <div>
+                            <h3 class="logo text-xl font-bold">Haze&Velvet.</h3>
+                            <p class="text-gray-400 text-sm">Limited Edition (50ml)</p>
+                        </div>
+                        <p class="logo text-lg font-bold ml-auto">$280.00</p>
+                    </div>
+
+                    <hr class="border-gray-700 my-6">
+
+                    <div class="space-y-3">
+                        <div class="flex justify-between text-gray-300">
+                            <span>Subtotal</span>
+                            <span class="font-medium">$280.00</span>
+                        </div>
+                        <div class="flex justify-between text-gray-300">
+                            <span>Shipping</span>
+                            <span class="font-medium">Complimentary</span>
+                        </div>
+                    </div>
+
+                    <hr class="border-gray-700 my-6">
+
+                    <div class="flex justify-between text-white text-xl">
+                        <span class="logo font-bold">Total</span>
+                        <span class="logo font-bold">$280.00</span>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <form id="order-form" novalidate>
+                    <div>
+                        <h2 class="logo text-2xl font-bold mb-6">Shipping Address</h2>
+                        <div class="grid grid-cols-1 gap-5">
+                            <div class="input-group">
+                                <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A1.875 1.875 0 0 1 17.624 22H6.376a1.875 1.875 0 0 1-1.875-1.882Z" /></svg>
+                                <input type="text" id="full-name" class="input-field" required placeholder=" ">
+                                <label for="full-name" class="input-label">Full Name</label>
+                            </div>
+                            <div class="input-group">
+                                <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" /></svg>
+                                <input type="email" id="email" class="input-field" required placeholder=" ">
+                                <label for="email" class="input-label">Email</label>
+                            </div>
+                            <div class="input-group">
+                                <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg>
+                                <input type="text" id="address" class="input-field" required placeholder=" ">
+                                <label for="address" class="input-label">Address</label>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                                <div class="input-group">
+                                    <input type="text" id="city" class="input-field" required placeholder=" ">
+                                    <label for="city" class="input-label">City</label>
+                                </div>
+                                <div class="input-group">
+                                    <input type="text" id="state" class="input-field" required placeholder=" ">
+                                    <label for="state" class="input-label">State / Province</label>
+                                </div>
+                                <div class="input-group">
+                                    <input type="text" id="zip" class="input-field" required placeholder=" ">
+                                    <label for="zip" class="input-label">ZIP / Postal Code</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-12">
+                        <h2 class="logo text-2xl font-bold mb-6">Payment Details</h2>
+                        <div class="grid grid-cols-1 gap-5">
+                            <div class="input-group">
+                                <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z" /></svg>
+                                <input type="text" id="card-number" class="input-field" required placeholder=" ">
+                                <label for="card-number" class="input-label">Card Number</labe>
+                            </div>
+                            <div class="grid grid-cols-2 gap-5">
+                                <div class="input-group">
+                                    <input type="text" id="expiry" class="input-field" required placeholder=" ">
+                                    <label for="expiry" class="input-label">Expiration (MM/YY)</label>
+                                </div>
+                                <div class="input-group">
+                                    <input type="text" id="cvc" class="input-field" required placeholder=" ">
+                                    <label for="cvc" class="input-label">CVC</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="error-message" class="text-red-400 text-sm mt-6 hidden">
+                        Please fill out all required fields.
+                    </div>
+
+                    <div class_="">
+                        <button type="submit" id="purchase-button" class="w-full mt-8 px-10 py-4 bg-white text-black text-sm font-bold tracking-wider uppercase rounded-full hover:bg-gray-200 hover:scale-105 transform transition-all duration-300 ease-in-out relative flex justify-center items-center">
+                            <span id="button-text">Purchase Now</span>
+                            <div id="button-loader" class="loader hidden"></div>
+                        </button>
+                        <p class="text-gray-400 text-xs mt-4 text-center flex items-center justify-center">
+                            <svg class="w-4 h-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" /></svg>
+                            Secure Checkout
+                        </p>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+    
+    <div id="success-message-container" class="container mx-auto px-6 py-16 lg:py-48 text-center hidden">
+        <div class="max-w-2xl mx-auto">
+            <svg class="w-16 h-16 text-purple-400 mx-auto mb-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+            <h1 class="logo text-4xl sm:text-5xl font-bold">Thank You.</h1>
+            <p class="text-gray-300 text-lg md:text-xl mt-6">
+                Your reservation is confirmed. You will receive an email confirmation shortly with your order details.
+            </p>
+            <a href="index.html" class="inline-block mt-12 px-8 py-3 border border-white text-white text-sm font-medium tracking-wider uppercase rounded-full hover:bg-white hover:text-black transition-all duration-300 transform hover:-translate-y-1">
+                &larr; Back to Haze&Velvet.
+            </a>
+        </div>
+    </div>
+
+
+    <footer class="bg-black py-16 sm:py-24 border-t border-gray-800 mt-16 lg:mt-24">
+         <div class="container mx-auto px-6 text-center">
+             
+             <div class="max-w-xl mx-auto">
+                 <h3 class="logo text-2xl sm:text-3xl font-bold">Join The Waitlist</h3>
+                 <p class="text-gray-400 mt-4 leading-relaxed">
+                     Be the first to know when the next limited batch is available. No spam, only enigma.
+                 </p>
+                 <form class="flex flex-col sm:flex-row gap-4 mt-8">
+                     <label for="footer-email" class="sr-only">Email address</label>
+                     <input type="email" id="footer-email" required placeholder="Enter your email" class="footer-input">
+                     <button type="submit" class="footer-button">
+                         Notify Me
+                     </button>
+                 </form>
+             </div>
+ 
+             <div class="mt-16 sm:mt-24">
+                 <p class="text-gray-400 text-sm">&copy; 2025 Haze&Velvet. All Rights Reserved.</p>
+                 <div class="flex justify-center space-x-6 mt-6">
+                     <a href="terms.html" class="text-gray-400 hover:text-white transition-colors duration-300">Terms</a>
+                     <a href="privacy.html" class="text-gray-400 hover:text-white transition-colors duration-300">Privacy</a>
+                 </div>
+             </div>
+         </div>
+    </footer>
+
+   <script src="order.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,177 @@
+/* Apply the default body font */
+body {
+    font-family: 'Inter', sans-serif;
+    /* POLISH: Add font smoothing for crisper text */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+/* Apply the special font for the logo */
+.logo {
+    font-family: 'Playfair Display', serif;
+}
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* === Preloader Styles === */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Highest z-index */
+    transition: opacity 0.75s ease;
+}
+#preloader.fade-out {
+    opacity: 0;
+}
+/* Prevent scrolling when preloader or mobile menu is active */
+.overflow-hidden {
+    overflow: hidden;
+}
+
+/* === Scroll Animation Styles === */
+.fade-in-section {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.fade-in-section.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Custom polish for Hero text shadow */
+.text-shadow {
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* === POLISH: Sticky Header Styles === */
+.sticky-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    /* Use a semi-transparent black with backdrop blur for a "frosted glass" look */
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    /* Animate sliding in from the top */
+    animation: slideDown 0.4s ease-out forwards;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(0); }
+}
+
+/* === POLISH: Scroll Down Indicator === */
+.scroll-down {
+    position: absolute;
+    bottom: 3rem; /* 48px */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 25;
+    color: white;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+.scroll-down.hidden {
+    opacity: 0;
+}
+.scroll-down-arrow {
+    width: 1.5rem; /* 24px */
+    height: 1.5rem; /* 24px */
+    animation: bounce 2s infinite;
+}
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+/* === POLISH: Notes Page Modal Styles === */
+#notes-page.is-visible {
+    opacity: 1;
+}
+
+/* Simple animation for the modal content */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#notes-page .animate-slide-in-up {
+    /* Animation for the modal content */
+    animation: slideInUp 0.6s 0.2s ease-out backwards;
+}
+
+/* === NEW: Testimonial Stars === */
+.testimonial-stars {
+    color: #A855F7; /* purple-500 */
+}
+
+/* === NEW: Footer Email Form === */
+.footer-input {
+    flex-grow: 1; /* Takes up available space */
+    background-color: transparent;
+    border: 1px solid #374151; /* border-gray-700 */
+    color: white;
+    padding: 0.75rem 1rem; /* py-3 px-4 */
+    border-radius: 9999px; /* rounded-full */
+    transition: all 0.3s ease;
+    outline: none;
+    width: 100%; /* For mobile */
+}
+.footer-input:focus {
+    border-color: #A855F7; /* purple-500 */
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.3);
+}
+.footer-input::placeholder {
+    color: #6B7280; /* text-gray-500 */
+}
+
+.footer-button {
+    background-color: white;
+    color: black;
+    padding: 0.75rem 1.5rem; /* py-3 px-6 */
+    border-radius: 9999px; /* rounded-full */
+    font-size: 0.875rem; /* text-sm */
+    font-weight: 700; /* font-bold */
+    letter-spacing: 0.05em; /* tracking-wider */
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    width: 100%; /* For mobile */
+    flex-shrink: 0; /* Prevents shrinking on flex row */
+}
+@media (min-width: 640px) { /* sm breakpoint */
+    .footer-input {
+        width: auto;
+    }
+    .footer-button {
+        width: auto;
+    }
+}
+.footer-button:hover {
+    background-color: #E5E7EB; /* gray-200 */
+    transform: scale(1.05);
+}

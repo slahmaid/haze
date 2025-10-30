@@ -1,0 +1,156 @@
+/* Apply the default body font */
+body {
+    font-family: 'Inter', sans-serif;
+    /* POLISH: Add font smoothing for crisper text */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Apply the special font for the logo */
+.logo {
+    font-family: 'Playfair Display', serif;
+}
+
+/* === POLISH: Sticky Order Summary === */
+@media (min-width: 1024px) { /* lg screens */
+    #order-summary-sticky {
+        position: sticky;
+        top: 2.5rem; /* Adjust as needed, e.g., 10 (2.5rem) */
+        /* This makes it stick within its parent grid container */
+        align-self: start; 
+    }
+}
+
+
+/* === POLISH: Floating Label Form Styles === */
+
+.input-group {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    left: 1rem; /* px-4 */
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1.25rem; /* w-5 */
+    height: 1.25rem; /* h-5 */
+    color: #6B7280; /* text-gray-500 */
+    transition: color 0.3s ease;
+    pointer-events: none; /* Allows click-through */
+}
+
+.input-label {
+    position: absolute;
+    left: 2.75rem; /* icon width + padding */
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem; /* text-base */
+    color: #9CA3AF; /* text-gray-400 */
+    background: transparent; /* Match input bg */
+    transition: all 0.2s ease-in-out;
+    pointer-events: none;
+    padding: 0 0.25rem; /* px-1 */
+}
+
+/* Position label for fields *without* icons */
+.input-group:not(:has(.input-icon)) .input-label {
+    left: 0.75rem; /* px-3 */
+}
+
+
+.input-field {
+    display: block;
+    width: 100%;
+    background-color: transparent;
+    border: 1px solid #374151; /* border-gray-700 */
+    color: white;
+    padding: 1rem; /* p-4 */
+    padding-left: 2.75rem; /* pl-11, for icon */
+    border-radius: 0.5rem; /* rounded-lg */
+    transition: border-color 0.3s, box-shadow 0.3s;
+    outline: none;
+}
+
+/* Style field *without* icon */
+.input-group:not(:has(.input-icon)) .input-field {
+    padding-left: 1rem; /* p-4 */
+}
+
+/* Float label up on focus or when input has content */
+.input-field:focus + .input-label,
+.input-field:not(:placeholder-shown) + .input-label {
+    top: 0;
+    left: 2.25rem; /* Move left slightly */
+    transform: translateY(-50%) scale(0.85);
+    color: #A855F7; /* purple-500 */
+    /* Add a bg-black "cutout" to sit on top of the border */
+    background-color: #000;
+}
+/* Adjust float label for fields *without* icons */
+.input-group:not(:has(.input-icon)) .input-field:focus + .input-label,
+.input-group:not(:has(.input-icon)) .input-field:not(:placeholder-shown) + .input-label {
+    left: 0.5rem; /* px-2 */
+}
+
+
+.input-field:focus {
+    /* The premium purple glow */
+    border-color: #A855F7; /* border-purple-500 */
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.3); /* focus:ring-purple-500 with opacity */
+}
+
+/* Change icon color on focus */
+.input-field:focus ~ .input-icon {
+    color: #A855F7; /* purple-500 */
+}
+
+/* Style for invalid state (added by JS) */
+.input-field.is-invalid {
+    border-color: #F87171; /* border-red-400 */
+}
+.input-field.is-invalid + .input-label,
+.input-field.is-invalid ~ .input-icon {
+    color: #F87171; /* red-400 */
+}
+
+/* === POLISH: Purchase Button Loader === */
+.loader {
+    width: 1.25rem; /* w-5 */
+    height: 1.25rem; /* h-5 */
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+#purchase-button:disabled {
+    opacity: 0.8;
+    cursor: not-allowed;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* === POLISH: Error Message Animation === */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+.animate-shake {
+    animation: shake 0.4s ease-in-out;
+}
+
+/* === POLISH: Success Message Animation === */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+#success-message-container:not(.hidden) {
+    animation: fadeIn 0.5s ease-out;
+}
+
