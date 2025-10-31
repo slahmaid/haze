@@ -175,3 +175,39 @@ html {
     background-color: #E5E7EB; /* gray-200 */
     transform: scale(1.05);
 }
+
+/* === NEW: As Seen In Marquee === */
+.marquee-container {
+    /* Add a subtle fade on the edges */
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+
+.marquee-content {
+    /* Tailwind 'flex' and 'whitespace-nowrap' are applied in the HTML */
+    animation-name: scroll-horizontal;
+    animation-duration: 30s; /* This controls the speed */
+    animation-timing-function: linear; /* "NO RESTART" / "NO TIMING" = constant speed */
+    animation-iteration-count: infinite; /* "NO LIMIT" = loops forever */
+}
+
+@keyframes scroll-horizontal {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%); /* Moves exactly one set of logos */
+    }
+}
+
+/* Pause on hover */
+.marquee-container:hover .marquee-content {
+    animation-play-state: paused;
+}
+
+/* Accessibility: Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-content {
+    animation: none;
+  }
+}
