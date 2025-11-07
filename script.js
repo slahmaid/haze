@@ -20,6 +20,41 @@ document.addEventListener('DOMContentLoaded', () => {
     const footerForm = document.getElementById('footer-waitlist-form');
     const footerSuccessMessage = document.getElementById('footer-form-success');
 
+    // === NEW: Discover Section Image Hover Elements ===
+    const mainProductImage = document.getElementById('product-image'); // Already cached as productImage
+    const packagingThumb = document.querySelector('img[alt="Haze&Velvet packaging"]');
+    const lifestyleThumb = document.querySelector('img[alt="Haze&Velvet lifestyle"]');
+    
+    // Store the original image source
+    const originalImageSrc = mainProductImage ? mainProductImage.src : ''; 
+
+    const setupImageHover = (thumb, newSrc) => {
+        if (!thumb || !mainProductImage || !newSrc) return;
+
+        thumb.addEventListener('mouseenter', () => {
+            mainProductImage.style.opacity = 0; // Fade out
+            setTimeout(() => {
+                mainProductImage.src = newSrc;
+                mainProductImage.style.opacity = 1; // Fade in
+            }, 300); // Match transition duration
+        });
+
+        thumb.addEventListener('mouseleave', () => {
+            mainProductImage.style.opacity = 0; // Fade out
+            setTimeout(() => {
+                mainProductImage.src = originalImageSrc;
+                mainProductImage.style.opacity = 1; // Fade in
+            }, 300);
+        });
+    };
+
+    // Find the paths to your images
+    const packagingSrc = packagingThumb ? packagingThumb.src : '';
+    const lifestyleSrc = lifestyleThumb ? lifestyleThumb.src : '';
+
+    setupImageHover(packagingThumb, packagingSrc);
+    setupImageHover(lifestyleThumb, lifestyleSrc);
+
 
     // --- Preloader Logic ---
     const startTime = Date.now();
@@ -34,6 +69,13 @@ document.addEventListener('DOMContentLoaded', () => {
             preloader.classList.add('fade-out');
             body.classList.remove('overflow-hidden');
             
+            // --- NEW: Fade in the ambient haze ---
+            const ambientHaze = document.getElementById('ambient-haze');
+            if (ambientHaze) {
+                ambientHaze.style.opacity = 1; 
+            }
+            // ------------------------------------
+
             setTimeout(() => {
                 if (preloader.parentNode) {
                     preloader.parentNode.removeChild(preloader);
@@ -174,7 +216,11 @@ document.addEventListener('DOMContentLoaded', () => {
             grecaptcha.ready(function() {
                 grecaptcha.execute('YOUR_RECAPTCHA_SITE_KEY_HERE', {action: 'submit_waitlist'}).then(function(token) {
                     
-                    document.getElementById('footer-recaptcha-token').value = token;
+                    // Check if the hidden token input exists before setting its value
+                    const tokenInput = document.getElementById('footer-recaptcha-token');
+                    if (tokenInput) {
+                        tokenInput.value = token;
+                    }
                     
                     // SIMULATE backend submission
                     console.log("reCAPTCHA token for waitlist:", token);
@@ -183,7 +229,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     setTimeout(() => {
                         // On success:
                         footerForm.classList.add('hidden');
-                        footerSuccessMessage.classList.remove('hidden');
+                        if (footerSuccessMessage) { // Check if success message exists
+                            footerSuccessMessage.classList.remove('hidden');
+                        }
                     }, 1000);
 
                 }).catch(error => {
@@ -195,5 +243,99 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     }
+
+    // --- NEW: Custom Outlined Cursor Logic ---
+    const cursorFollower = document.getElementById('cursor-follower');
+
+    // Check if we are on a device that supports a "fine" pointer (a mouse)
+    // *** BUG FIX: Corrected typo "cursorFollowfowmer" to "cursorFollower" ***
+    if (cursorFollower && window.matchMedia("(pointer: fine)").matches) {
+        
+        window.addEventListener('mousemove', (e) => {
+            // Show the cursor once the mouse moves
+            if (cursorFollower.style.opacity === '0') {
+                cursorFollower.style.opacity = 1;
+            }
+            
+            // Update position using transform. 
+            // We use e.clientX and e.clientY, and the CSS transform(-50%, -50%) 
+            // will perfectly center the cursor.
+            cursorFollower.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+        });
+
+        // Hide cursor when mouse leaves the window
+        document.addEventListener('mouseleave', () => {
+             cursorFollower.style.opacity = 0;
+        });
+        // Show cursor when mouse re-enters the window
+        document.addEventListener('mouseenter', () => {
+             cursorFollower.style.opacity = 1;
+        });
+    }
+
+    // --- MODIFIED: Testimonial Carousel Logic (Mobile Only) ---
+    
+    // This script now ONLY targets the carousel elements,
+    // which are only visible on mobile.
+    
+    const carouselTrack = document.querySelector('.testimonial-carousel-track');
+    const paginationContainer = document.querySelector('.testimonial-pagination');
+    
+    // This 'if' check ensures this code only runs if the
+    // mobile carousel elements are found (i.e., on mobile)
+    if (carouselTrack && paginationContainer) {
+        const slides = Array.from(carouselTrack.children);
+        let autoplayInterval;
+        let currentIndex = 0;
+
+        // 1. Create Pagination Dots
+        slides.forEach((slide, index) => {
+            const dot = document.createElement('button');
+            dot.classList.add('testimonial-dot');
+            if (index === 0) dot.classList.add('is-active');
+            
+            dot.addEventListener('click', () => {
+                moveToSlide(index);
+                resetAutoplay();
+            });
+            paginationContainer.appendChild(dot);
+        });
+
+        const dots = Array.from(paginationContainer.children);
+
+        // 2. Create Move Function
+        function moveToSlide(index) {
+            // Check if slides exist
+            if (slides.length === 0) return;
+            const slideWidth = slides[0].getBoundingClientRect().width;
+            carouselTrack.style.transform = 'translateX(-' + slideWidth * index + 'px)';
+            
+            // Update active dot
+            dots.forEach(dot => dot.classList.remove('is-active'));
+            dots[index].classList.add('is-active');
+            
+            currentIndex = index;
+        }
+
+        // 3. Create Autoplay
+        function startAutoplay() {
+            autoplayInterval = setInterval(() => {
+                let nextIndex = (currentIndex + 1) % slides.length;
+                moveToSlide(nextIndex);
+            }, 4000); // 4 seconds
+        }
+
+        function resetAutoplay() {
+            clearInterval(autoplayInterval);
+            startAutoplay();
+        }
+
+        // 4. Handle resize (important for slides)
+        // Recalculate position on resize
+        window.addEventListener('resize', () => moveToSlide(currentIndex));
+        
+        // 5. Start
+        startAutoplay();
+    } 
 
 });

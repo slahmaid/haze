@@ -21,7 +21,13 @@
     <link rel="stylesheet" href="style.css">
 
 </head>
-<body class="bg-black text-white overflow-hidden"> <div id="preloader">
+<body class="bg-black text-white overflow-hidden">
+    
+    <div id="cursor-follower"></div>
+
+    <div id="ambient-haze"></div>
+
+    <div id="preloader">
         <div class="logo text-white text-3xl font-bold tracking-widest animate-pulse">
             Haze&Velvet.
         </div>
@@ -100,7 +106,7 @@
                     <p class="text-gray-300 text-lg mt-4 leading-relaxed">
                         It's the scent of a midnight conversation, a closely-guarded secret, a fleeting memory you can't place.
                     </p>
-                    <a href="#notes" class="inline-block mt-8 text-white font-medium group">
+                    <a href="#notes" class="inline-block mt-8 text-white font-medium group link-underline">
                         Explore the Notes
                         <span class="inline-block transition-transform group-hover:translate-x-2">&rarr;</span>
                     </a>
@@ -182,9 +188,51 @@
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16 md:mt-20 max-w-6xl mx-auto">
+            <div class="mt-16 md:mt-20 max-w-6xl mx-auto md:hidden" style="perspective: 1000px;">
+                <div class="testimonial-carousel-viewport">
+                    <div class="testimonial-carousel-track">
+                        
+                        <div class="testimonial-slide">
+                            <div class="bg-gray-900 p-8 rounded-lg border border-gray-800 tilt-card">
+                                <div class="testimonial-stars" aria-hidden="true">
+                                    <svg class="w-20" viewBox="0 0 80 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.5 11.5L2.871 14.195L3.92 9.07L0 5.49L5.033 4.93L7.5 0L9.967 4.93L15 5.49L11.08 9.07L12.129 14.195L7.5 11.5ZM24.5 11.5L19.871 14.195L20.92 9.07L17 5.49L22.033 4.93L24.5 0L26.967 4.93L32 5.49L28.08 9.07L29.129 14.195L24.5 11.5ZM41.5 11.5L36.871 14.195L37.92 9.07L34 5.49L39.033 4.93L41.5 0L43.967 4.93L49 5.49L45.08 9.07L46.129 14.195L41.5 11.5ZM58.5 11.5L53.871 14.195L54.92 9.07L51 5.49L56.033 4.93L58.5 0L60.967 4.93L66 5.49L62.08 9.07L63.129 14.195L58.5 11.5ZM75.5 11.5L70.871 14.195L71.92 9.07L68 5.49L73.033 4.93L75.5 0L77.967 4.93L83 5.49L79.08 9.07L80.129 14.195L75.5 11.5Z" fill="currentColor"/></svg>
+                                </div>
+                                <p class="text-lg text-gray-300 mt-6 italic">"Truly captivating. It's unlike anything I've ever worn. It's bold without being loud, and it lasts all night."</p>
+                                <p class="text-white font-bold tracking-wide uppercase text-sm mt-6">Alex R.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="testimonial-slide">
+                            <div class="bg-gray-900 p-8 rounded-lg border border-gray-800 tilt-card">
+                                <div class="testimonial-stars" aria-hidden="true">
+                                    <svg class="w-20" viewBox="0 0 80 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.5 11.5L2.871 14.195L3.92 9.07L0 5.49L5.033 4.93L7.5 0L9.967 4.93L15 5.49L11.08 9.07L12.129 14.195L7.5 11.5ZM24.5 11.5L19.871 14.195L20.92 9.07L17 5.49L22.033 4.93L24.5 0L26.967 4.93L32 5.49L28.08 9.07L29.129 14.195L24.5 11.5ZM41.5 11.5L36.871 14.195L37.92 9.07L34 5.49L39.033 4.93L41.5 0L43.967 4.93L49 5.49L45.08 9.07L46.129 14.195L41.5 11.5ZM58.5 11.5L53.871 14.195L54.92 9.07L51 5.49L56.033 4.93L58.5 0L60.967 4.93L66 5.49L62.08 9.07L63.129 14.195L58.5 11.5ZM75.5 11.5L70.871 14.195L71.92 9.07L68 5.49L73.033 4.93L75.5 0L77.967 4.93L83 5.49L79.08 9.07L80.129 14.195L75.5 11.5Z" fill="currentColor"/></svg>
+                                </div>
+                                <p class="text-lg text-gray-300 mt-6 italic">"This is my new signature scent. I receive complements every time I wear it. The packaging was also a 10/10 experience."</p>
+                                <p class="text-white font-bold tracking-wide uppercase text-sm mt-6">Julia M.</p>
+                            </div>
+                        </div>
+
+                        <div class="testimonial-slide">
+                            <div class="bg-gray-900 p-8 rounded-lg border border-gray-800 tilt-card">
+                                <div class="testimonial-stars" aria-hidden="true">
+                                    <svg class="w-20" viewBox="0 0 80 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.5 11.5L2.871 14.195L3.92 9.07L0 5.49L5.033 4.93L7.5 0L9.967 4.93L15 5.49L11.08 9.07L12.129 14.195L7.5 11.5ZM24.5 11.5L19.871 14.195L20.92 9.07L17 5.49L22.033 4.93L24.5 0L26.967 4.93L32 5.49L28.08 9.07L29.129 14.195L24.5 11.5ZM41.5 11.5L36.871 14.195L37.92 9.07L34 5.49L39.033 4.93L41.5 0L43.967 4.93L49 5.49L45.08 9.07L46.129 14.195L41.5 11.5ZM58.5 11.5L53.871 14.195L54.92 9.07L51 5.49L56.033 4.93L58.5 0L60.967 4.93L66 5.49L62.08 9.07L63.129 14.195L58.5 11.5ZM75.5 11.5L70.871 14.195L71.92 9.07L68 5.49L73.033 4.93L75.5 0L77.967 4.93L83 5.49L79.08 9.07L80.129 14.195L75.5 11.5Z" fill="currentColor"/></svg>
+                                </div>
+                                <p class="text-lg text-gray-300 mt-6 italic">"A masterpiece. It smells like a rainy night in a cedar forest, but in the best way possible. Worth every penny for a limited batch."</p>
+                                <p class="text-white font-bold tracking-wide uppercase text-sm mt-6">Kenji T.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="testimonial-pagination md:hidden">
+                    </div>
+            </div>
+
+
+            <div class="mt-16 md:mt-20 max-w-6xl mx-auto hidden md:grid md:grid-cols-3 md:gap-8" style="perspective: 1000px;">
                 
-                <div class="bg-gray-900 p-8 rounded-lg border border-gray-800">
+                <div class="bg-gray-900 p-8 rounded-lg border border-gray-800 tilt-card">
                     <div class="testimonial-stars" aria-hidden="true">
                         <svg class="w-20" viewBox="0 0 80 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.5 11.5L2.871 14.195L3.92 9.07L0 5.49L5.033 4.93L7.5 0L9.967 4.93L15 5.49L11.08 9.07L12.129 14.195L7.5 11.5ZM24.5 11.5L19.871 14.195L20.92 9.07L17 5.49L22.033 4.93L24.5 0L26.967 4.93L32 5.49L28.08 9.07L29.129 14.195L24.5 11.5ZM41.5 11.5L36.871 14.195L37.92 9.07L34 5.49L39.033 4.93L41.5 0L43.967 4.93L49 5.49L45.08 9.07L46.129 14.195L41.5 11.5ZM58.5 11.5L53.871 14.195L54.92 9.07L51 5.49L56.033 4.93L58.5 0L60.967 4.93L66 5.49L62.08 9.07L63.129 14.195L58.5 11.5ZM75.5 11.5L70.871 14.195L71.92 9.07L68 5.49L73.033 4.93L75.5 0L77.967 4.93L83 5.49L79.08 9.07L80.129 14.195L75.5 11.5Z" fill="currentColor"/></svg>
                     </div>
@@ -192,7 +240,7 @@
                     <p class="text-white font-bold tracking-wide uppercase text-sm mt-6">Alex R.</p>
                 </div>
                 
-                <div class="bg-gray-900 p-8 rounded-lg border border-gray-800">
+                <div class="bg-gray-900 p-8 rounded-lg border border-gray-800 tilt-card">
                     <div class="testimonial-stars" aria-hidden="true">
                         <svg class="w-20" viewBox="0 0 80 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.5 11.5L2.871 14.195L3.92 9.07L0 5.49L5.033 4.93L7.5 0L9.967 4.93L15 5.49L11.08 9.07L12.129 14.195L7.5 11.5ZM24.5 11.5L19.871 14.195L20.92 9.07L17 5.49L22.033 4.93L24.5 0L26.967 4.93L32 5.49L28.08 9.07L29.129 14.195L24.5 11.5ZM41.5 11.5L36.871 14.195L37.92 9.07L34 5.49L39.033 4.93L41.5 0L43.967 4.93L49 5.49L45.08 9.07L46.129 14.195L41.5 11.5ZM58.5 11.5L53.871 14.195L54.92 9.07L51 5.49L56.033 4.93L58.5 0L60.967 4.93L66 5.49L62.08 9.07L63.129 14.195L58.5 11.5ZM75.5 11.5L70.871 14.195L71.92 9.07L68 5.49L73.033 4.93L75.5 0L77.967 4.93L83 5.49L79.08 9.07L80.129 14.195L75.5 11.5Z" fill="currentColor"/></svg>
                     </div>
@@ -200,7 +248,7 @@
                     <p class="text-white font-bold tracking-wide uppercase text-sm mt-6">Julia M.</p>
                 </div>
                 
-                <div class="bg-gray-900 p-8 rounded-lg border border-gray-800">
+                <div class="bg-gray-900 p-8 rounded-lg border border-gray-800 tilt-card">
                     <div class="testimonial-stars" aria-hidden="true">
                         <svg class="w-20" viewBox="0 0 80 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.5 11.5L2.871 14.195L3.92 9.07L0 5.49L5.033 4.93L7.5 0L9.967 4.93L15 5.49L11.08 9.07L12.129 14.195L7.5 11.5ZM24.5 11.5L19.871 14.195L20.92 9.07L17 5.49L22.033 4.93L24.5 0L26.967 4.93L32 5.49L28.08 9.07L29.129 14.195L24.5 11.5ZM41.5 11.5L36.871 14.195L37.92 9.07L34 5.49L39.033 4.93L41.5 0L43.967 4.93L49 5.49L45.08 9.07L46.129 14.195L41.5 11.5ZM58.5 11.5L53.871 14.195L54.92 9.07L51 5.49L56.033 4.93L58.5 0L60.967 4.93L66 5.49L62.08 9.07L63.129 14.195L58.5 11.5ZM75.5 11.5L70.871 14.195L71.92 9.07L68 5.49L73.033 4.93L75.5 0L77.967 4.93L83 5.49L79.08 9.07L80.129 14.195L75.5 11.5Z" fill="currentColor"/></svg>
                     </div>
@@ -208,6 +256,7 @@
                     <p class="text-white font-bold tracking-wide uppercase text-sm mt-6">Kenji T.</p>
                 </div>
             </div>
+
         </div>
    </section>
 
@@ -305,13 +354,17 @@
                 <p class="text-gray-400 mt-4 leading-relaxed">
                     Be the first to know when the next limited batch is available. No spam, only enigma.
                 </p>
-                <form class="flex flex-col sm:flex-row gap-4 mt-8">
+                <form id="footer-waitlist-form" class="flex flex-col sm:flex-row gap-4 mt-8">
                     <label for="footer-email" class="sr-only">Email address</label>
                     <input type="email" id="footer-email" required placeholder="Enter your email" class="footer-input">
+                    <input type="hidden" id="footer-recaptcha-token">
                     <button type="submit" class="footer-button">
                         Notify Me
                     </button>
                 </form>
+                <div id="footer-form-success" class="text-purple-400 mt-6 hidden">
+                    Thank you. You have been added to the waitlist.
+                </div>
             </div>
 
             <div class="mt-16 sm:mt-24">
@@ -342,7 +395,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16 md:mt-24">
                 
-                <div class="p-6">
+                <div class="p-6 stagger-fade-in">
                     <img src="assets/img/abstract-saffron.png" alt="Abstract image representing top notes" class="w-full h-48 object-cover rounded-lg mb-8 shadow-lg">
                     
                     <h3 class="text-gray-400 text-sm uppercase tracking-widest">Top Notes</h3>
@@ -354,7 +407,7 @@
                     </ul>
                 </div>
 
-                <div class="p-6 bg-gray-900 rounded-lg shadow-xl ring-1 ring-purple-500/30">
+                <div class="p-6 bg-gray-900 rounded-lg shadow-xl ring-1 ring-purple-500/30 stagger-fade-in">
                     <img src="assets/img/abstract-jasmine.png" alt="Abstract image representing middle notes" class="w-full h-48 object-cover rounded-lg mb-8 shadow-lg">
 
                     <h3 class="text-purple-300 text-sm uppercase tracking-widest">Middle Notes</h3>
@@ -366,7 +419,7 @@
                     </ul>
                 </div>
 
-                <div class="p-6">
+                <div class="p-6 stagger-fade-in">
                     <img src="assets/img/abstract-oud.png" alt="Abstract image representing base notes" class="w-full h-48 object-cover rounded-lg mb-8 shadow-lg">
 
                     <h3 class="text-gray-400 text-sm uppercase tracking-widest">Base Notes</h3>
